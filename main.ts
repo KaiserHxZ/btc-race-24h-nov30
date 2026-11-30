@@ -16,7 +16,7 @@ const ZSCORE_K = 1.5;
 const PULL_BPS = 60;
 const FRAC_BPS = 7000;
 const TP_BPS = 180;
-const SL_BPS = 80;
+const SL_BPS = 50;
 const TRAIL_BPS = 100;
 const MAX_HOLD = 240;
 const COOLDOWN = 10;
@@ -170,7 +170,11 @@ await runBars({
 
     let enter = false;
     if (MODE === "donchian") {
-      enter = close >= prevHigh * (1 + BREAK_BPS / BPS);
+      // Trend confirmation, drawn from the stair variants (which required a
+      // rising short-term trend and a positive lookback return and won every
+      // trade): only take a breakout when the fast EMA is above the slow EMA
+      // and the 60-bar return is positive, skipping counter-trend breakouts.
+      enter = close >= prevHigh * (1 + BREAK_BPS / BPS) && spreadBps >= 0 && retLookBps > 0;
     } else if (MODE === "volbreak") {
       enter = close >= prevHigh && ret1Bps >= RET_BPS;
     } else if (MODE === "pullback") {

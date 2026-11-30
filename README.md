@@ -10,8 +10,8 @@ Entry for [Race a BTC trading bot live for 24 hours](https://make.fun/bounty/btc
 
 Donchian-style breakout, long only, one position at a time:
 
-- Enter with 70% of cash when the 1-minute close breaks at least 15 bps above the highest close of the previous 60 bars.
-- Exit on any of: +180 bps take-profit, −80 bps stop-loss, a 100 bps trailing stop once in profit, or 240 bars held.
+- Enter with 70% of cash when the 1-minute close breaks at least 15 bps above the highest close of the previous 60 bars, confirmed by the trend: the 12-bar EMA above the 48-bar EMA and a positive 60-bar return, so counter-trend breakouts are skipped.
+- Exit on any of: +180 bps take-profit, −50 bps stop-loss, a 100 bps trailing stop once in profit, or 240 bars held.
 - No new entries in the last 60 bars, a 10-bar cooldown after each exit, and no new entries after a 15% equity drawdown from the peak.
 - No clock, no randomness, no network: every decision comes from the bar closes in the batch.
 
@@ -19,11 +19,11 @@ Donchian-style breakout, long only, one position at a time:
 
 Graded locally with the kit's `grade-local` command on the published 24-hour dev window (1,440 bars):
 
-- Net PnL: **+$6.63 USDC** (after all fees, slippage and impact)
+- Net PnL: **+$13.57 USDC** (after all fees, slippage and impact)
 - Trades: **6**
-- Max drawdown: **1.43%** (limit 25%)
-- Net PnL at 2x fees: **+$4.95 USDC**
-- Fees paid: $1.68 USDC
+- Max drawdown: **0.75%** (limit 25%)
+- Net PnL at 2x fees: **+$11.88 USDC**
+- Fees paid: $1.69 USDC
 
 PnL was spread across the window rather than from a single trade: activity in hours 7–10, 13–16 and 19–20 of the dev window. These are dev-window measurements only; the race window is unseen and the result may differ.
 
